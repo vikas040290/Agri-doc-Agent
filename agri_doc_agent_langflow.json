@@ -1,0 +1,56 @@
+{
+  "name": "Agri Doc Agent Flow",
+  "description": "Multi-agent Agri advisory system using IBM Granite model",
+  "nodes": [
+    {
+      "id": "chat_input",
+      "type": "ChatInput"
+    },
+    {
+      "id": "crop_health_agent",
+      "type": "LLMAgent",
+      "model": "ibm/granite-4-h-small"
+    },
+    {
+      "id": "agri_knowledge_agent",
+      "type": "LLMAgent",
+      "model": "ibm/granite-4-h-small"
+    },
+    {
+      "id": "advisory_agent",
+      "type": "LLMAgent",
+      "model": "ibm/granite-4-h-small"
+    },
+    {
+      "id": "farm_log_agent",
+      "type": "LLMAgent",
+      "model": "ibm/granite-4-h-small"
+    },
+    {
+      "id": "chat_output",
+      "type": "ChatOutput"
+    }
+  ],
+  "edges": [
+    {
+      "source": "chat_input",
+      "target": "crop_health_agent"
+    },
+    {
+      "source": "crop_health_agent",
+      "target": "agri_knowledge_agent"
+    },
+    {
+      "source": "agri_knowledge_agent",
+      "target": "advisory_agent"
+    },
+    {
+      "source": "advisory_agent",
+      "target": "farm_log_agent"
+    },
+    {
+      "source": "farm_log_agent",
+      "target": "chat_output"
+    }
+  ]
+}
